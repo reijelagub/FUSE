@@ -11,25 +11,25 @@ const CITATION_FORMATS = {
   version = {1.0.0},
   year    = {2026},
   license = {GPL-3.0-or-later},
-  url     = {https://github.com/KingSSIBAL/FUSE},
-  note    = {Research portal: https://kingssibal.github.io/FUSE/}
+  url     = {https://github.com/reijelagub/FUSE},
+  note    = {Research portal: https://reijelagub.github.io/FUSE/}
 }`,
   },
   apa: {
     heading: "APA 7th edition · Reference list entry",
-    body: `Agub, R. C. (2026). FUSE: Offline Desktop Entity-Resolution Workbench (Version 1.0.0) [Computer software]. GitHub. https://github.com/KingSSIBAL/FUSE`,
+    body: `Agub, R. C. (2026). FUSE: Offline Desktop Entity-Resolution Workbench (Version 1.0.0) [Computer software]. GitHub. https://github.com/reijelagub/FUSE`,
   },
   ieee: {
     heading: "IEEE · Numbered software reference",
-    body: `[1] R. C. Agub, "FUSE: Offline Desktop Entity-Resolution Workbench," Version 1.0.0, 2026. [Online]. Available: https://github.com/KingSSIBAL/FUSE`,
+    body: `[1] R. C. Agub, "FUSE: Offline Desktop Entity-Resolution Workbench," Version 1.0.0, 2026. [Online]. Available: https://github.com/reijelagub/FUSE`,
   },
   acm: {
     heading: "ACM · Association for Computing Machinery reference format",
-    body: `Reijel C. Agub. 2026. FUSE: Offline Desktop Entity-Resolution Workbench (v1.0.0). Retrieved from https://github.com/KingSSIBAL/FUSE`,
+    body: `Reijel C. Agub. 2026. FUSE: Offline Desktop Entity-Resolution Workbench (v1.0.0). Retrieved from https://github.com/reijelagub/FUSE`,
   },
   mla: {
     heading: "MLA 9th edition · Works cited entry",
-    body: `Agub, Reijel C. FUSE: Offline Desktop Entity-Resolution Workbench. Version 1.0.0, GitHub, 2026, https://github.com/KingSSIBAL/FUSE.`,
+    body: `Agub, Reijel C. FUSE: Offline Desktop Entity-Resolution Workbench. Version 1.0.0, GitHub, 2026, https://github.com/reijelagub/FUSE.`,
   },
   cff: {
     heading: "Citation File Format · CITATION.cff (v1.2.0)",
@@ -40,12 +40,12 @@ type: software
 authors:
   - family-names: "Agub"
     given-names: "Reijel C."
-    alias: "KingSSIBAL"
+    alias: "reijelagub"
 version: "1.0.0"
 date-released: "2026-12-15"
 license: "GPL-3.0-or-later"
-repository-code: "https://github.com/KingSSIBAL/FUSE"
-url: "https://kingssibal.github.io/FUSE/"
+repository-code: "https://github.com/reijelagub/FUSE"
+url: "https://reijelagub.github.io/FUSE/"
 abstract: "An offline Windows x64 desktop workbench for probabilistic entity resolution, out-of-core graph clustering, and human-in-the-loop active-learning clerical review built on Tauri 2, FastAPI, Splink 5.0.0, and DuckDB 1.5.6."
 keywords:
   - "entity resolution"

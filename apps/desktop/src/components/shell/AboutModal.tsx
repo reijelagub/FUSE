@@ -143,7 +143,7 @@ export function AboutModal({ opened, onClose, onOpenDocs }: AboutModalProps): Re
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-foreground">Reijel C. Agub</span>
                     <Badge variant="outline" color="gray" size="xs" className="font-mono">
-                      @KingSSIBAL
+                      @reijelagub
                     </Badge>
                   </div>
                   <span className="text-xs text-muted-foreground tabular-nums">

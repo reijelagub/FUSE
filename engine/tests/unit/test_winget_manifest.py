@@ -57,30 +57,30 @@ def test_generate_manifests_writes_valid_winget_1_6_0_files(tmp_path: Path) -> N
 
     rendered = gen.generate_manifests("0.7.0", exe_sha, msi_sha, output_dir=tmp_path)
     out_dir = tmp_path / "0.7.0"
-    expected_names = {"KingSSIBAL.FUSE.yaml", "KingSSIBAL.FUSE.locale.en-US.yaml", "KingSSIBAL.FUSE.installer.yaml"}
+    expected_names = {"reijelagub.FUSE.yaml", "reijelagub.FUSE.locale.en-US.yaml", "reijelagub.FUSE.installer.yaml"}
     assert set(rendered) == expected_names
     assert {p.name for p in out_dir.iterdir()} == expected_names
 
-    version_doc = yaml.safe_load((out_dir / "KingSSIBAL.FUSE.yaml").read_text(encoding="utf-8"))
+    version_doc = yaml.safe_load((out_dir / "reijelagub.FUSE.yaml").read_text(encoding="utf-8"))
     assert version_doc == {
-        "PackageIdentifier": "KingSSIBAL.FUSE",
+        "PackageIdentifier": "reijelagub.FUSE",
         "PackageVersion": "0.7.0",
         "DefaultLocale": "en-US",
         "ManifestType": "version",
         "ManifestVersion": "1.6.0",
     }
 
-    locale_doc = yaml.safe_load((out_dir / "KingSSIBAL.FUSE.locale.en-US.yaml").read_text(encoding="utf-8"))
-    assert locale_doc["PackageIdentifier"] == "KingSSIBAL.FUSE"
+    locale_doc = yaml.safe_load((out_dir / "reijelagub.FUSE.locale.en-US.yaml").read_text(encoding="utf-8"))
+    assert locale_doc["PackageIdentifier"] == "reijelagub.FUSE"
     assert locale_doc["PackageVersion"] == "0.7.0"
     assert locale_doc["Publisher"] == "Reijel C. Agub"
     assert locale_doc["License"] == "GPL-3.0-or-later"
-    assert locale_doc["LicenseUrl"] == "https://github.com/KingSSIBAL/FUSE/blob/main/LICENSE"
-    assert locale_doc["ReleaseNotesUrl"] == "https://github.com/KingSSIBAL/FUSE/releases/tag/v0.7.0"
+    assert locale_doc["LicenseUrl"] == "https://github.com/reijelagub/FUSE/blob/main/LICENSE"
+    assert locale_doc["ReleaseNotesUrl"] == "https://github.com/reijelagub/FUSE/releases/tag/v0.7.0"
     assert locale_doc["ManifestType"] == "defaultLocale"
     assert locale_doc["ManifestVersion"] == "1.6.0"
 
-    installer_doc = yaml.safe_load((out_dir / "KingSSIBAL.FUSE.installer.yaml").read_text(encoding="utf-8"))
+    installer_doc = yaml.safe_load((out_dir / "reijelagub.FUSE.installer.yaml").read_text(encoding="utf-8"))
     assert installer_doc["ManifestType"] == "installer"
     assert installer_doc["ManifestVersion"] == "1.6.0"
     assert installer_doc["Platform"] == ["Windows.Desktop"]
@@ -93,7 +93,7 @@ def test_generate_manifests_writes_valid_winget_1_6_0_files(tmp_path: Path) -> N
     assert nsis["Scope"] == "user"
     assert (
         nsis["InstallerUrl"]
-        == "https://github.com/KingSSIBAL/FUSE/releases/download/v0.7.0/FUSE-0.7.0-win-x64-setup.exe"
+        == "https://github.com/reijelagub/FUSE/releases/download/v0.7.0/FUSE-0.7.0-win-x64-setup.exe"
     )
     assert nsis["InstallerSha256"] == "A" * 64
 
@@ -101,7 +101,7 @@ def test_generate_manifests_writes_valid_winget_1_6_0_files(tmp_path: Path) -> N
     assert wix["Architecture"] == "x64"
     assert wix["InstallerType"] == "wix"
     assert wix["Scope"] == "machine"
-    assert wix["InstallerUrl"] == "https://github.com/KingSSIBAL/FUSE/releases/download/v0.7.0/FUSE-0.7.0-win-x64.msi"
+    assert wix["InstallerUrl"] == "https://github.com/reijelagub/FUSE/releases/download/v0.7.0/FUSE-0.7.0-win-x64.msi"
     assert wix["InstallerSha256"] == "B" * 64
 
     # Determinism check: regenerating into a second directory yields identical bytes.

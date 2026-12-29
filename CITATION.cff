@@ -5,12 +5,12 @@ type: software
 authors:
   - family-names: "Agub"
     given-names: "Reijel C."
-    alias: "KingSSIBAL"
+    alias: "reijelagub"
 version: "1.0.0"
 date-released: "2026-12-15"
 license: "GPL-3.0-or-later"
-repository-code: "https://github.com/KingSSIBAL/FUSE"
-url: "https://kingssibal.github.io/FUSE/"
+repository-code: "https://github.com/reijelagub/FUSE"
+url: "https://reijelagub.github.io/FUSE/"
 abstract: "An offline Windows x64 desktop workbench for probabilistic entity resolution, out-of-core graph clustering, and human-in-the-loop active-learning clerical review built on Tauri 2, FastAPI, Splink 5.0.0, and DuckDB 1.5.6."
 keywords:
   - "entity resolution"

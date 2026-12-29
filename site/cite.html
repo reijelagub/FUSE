@@ -116,7 +116,7 @@
       </nav>
 
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
-      <a class="repo-link" href="https://github.com/KingSSIBAL/FUSE">GitHub</a>
+      <a class="repo-link" href="https://github.com/reijelagub/FUSE">GitHub</a>
     </div>
   </header>
 
@@ -137,7 +137,7 @@
         <h1 class="paper-title">Software citation, cryptographic supply-chain verification, and open science</h1>
         <p class="paper-subtitle">Version-pinned bibliographic exports, Sigstore OIDC SLSA build provenance, CycloneDX v1.6 bill-of-materials auditing, and offline SHA-256 artifact digests for FUSE v1.0.0.</p>
         <div class="author-byline">
-          <strong>Reijel C. Agub</strong> (<code>@KingSSIBAL</code>) · Release <code>v1.0.0</code> (2026) · <code>GPL-3.0-or-later</code>
+          <strong>Reijel C. Agub</strong> (<code>@reijelagub</code>) · Release <code>v1.0.0</code> (2026) · <code>GPL-3.0-or-later</code>
         </div>
         <div class="meta-strip">
           <span class="meta-pill"><code>CITATION.cff</code> 1.2.0</span>
@@ -185,8 +185,8 @@
   version = {1.0.0},
   year    = {2026},
   license = {GPL-3.0-or-later},
-  url     = {https://github.com/KingSSIBAL/FUSE},
-  note    = {Research portal: https://kingssibal.github.io/FUSE/}
+  url     = {https://github.com/reijelagub/FUSE},
+  note    = {Research portal: https://reijelagub.github.io/FUSE/}
 }</code></pre>
           </div>
 
@@ -196,8 +196,8 @@
   version = {1.0.0},
   year    = {2026},
   license = {GPL-3.0-or-later},
-  url     = {https://github.com/KingSSIBAL/FUSE},
-  note    = {Research portal: https://kingssibal.github.io/FUSE/}
+  url     = {https://github.com/reijelagub/FUSE},
+  note    = {Research portal: https://reijelagub.github.io/FUSE/}
 }
 </pre>
           <pre id="cff-download-source" hidden>cff-version: 1.2.0
@@ -207,12 +207,12 @@ type: software
 authors:
   - family-names: "Agub"
     given-names: "Reijel C."
-    alias: "KingSSIBAL"
+    alias: "reijelagub"
 version: "1.0.0"
 date-released: "2026-12-15"
 license: "GPL-3.0-or-later"
-repository-code: "https://github.com/KingSSIBAL/FUSE"
-url: "https://kingssibal.github.io/FUSE/"
+repository-code: "https://github.com/reijelagub/FUSE"
+url: "https://reijelagub.github.io/FUSE/"
 abstract: "An offline Windows x64 desktop workbench for probabilistic entity resolution, out-of-core graph clustering, and human-in-the-loop active-learning clerical review built on Tauri 2, FastAPI, Splink 5.0.0, and DuckDB 1.5.6."
 keywords:
   - "entity resolution"
@@ -229,7 +229,7 @@ keywords:
           <div class="cite-meta-grid">
             <div class="cite-meta-cell">
               <span class="cite-meta-key">Creator &amp; lead engineer</span>
-              <strong>Reijel C. Agub</strong> (<code>@KingSSIBAL</code>)
+              <strong>Reijel C. Agub</strong> (<code>@reijelagub</code>)
             </div>
             <div class="cite-meta-cell">
               <span class="cite-meta-key">Release version &amp; year</span>
@@ -241,7 +241,7 @@ keywords:
             </div>
             <div class="cite-meta-cell">
               <span class="cite-meta-key">Source &amp; research portal</span>
-              <a href="https://github.com/KingSSIBAL/FUSE">GitHub</a> · <a href="index.html">Portal</a>
+              <a href="https://github.com/reijelagub/FUSE">GitHub</a> · <a href="index.html">Portal</a>
             </div>
           </div>
         </div>
@@ -266,7 +266,7 @@ if ($actual -ne $expected) {
         </div>
 
         <h3>2. Verify GitHub OIDC SLSA build provenance &amp; CycloneDX SBOM attestations</h3>
-        <p>Release builds mint short-lived Sigstore OIDC certificates via <code>actions/attest-build-provenance</code> and <code>actions/attest-sbom</code>, binding the exact SHA-256 digest of <code>FUSE-win-x64.zip</code> to the immutable commit SHA and workflow definition in <code>KingSSIBAL/FUSE</code>:</p>
+        <p>Release builds mint short-lived Sigstore OIDC certificates via <code>actions/attest-build-provenance</code> and <code>actions/attest-sbom</code>, binding the exact SHA-256 digest of <code>FUSE-win-x64.zip</code> to the immutable commit SHA and workflow definition in <code>reijelagub/FUSE</code>:</p>
 
         <div class="code-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
@@ -274,10 +274,10 @@ if ($actual -ne $expected) {
             <button type="button" class="copy-btn" data-copy-target="#code-verify-slsa">Copy CLI</button>
           </div>
           <pre><code id="code-verify-slsa"># Verify SLSA v1.0 build provenance against Sigstore transparency log
-gh attestation verify .\FUSE-win-x64.zip --owner KingSSIBAL
+gh attestation verify .\FUSE-win-x64.zip --owner reijelagub
 
 # Verify attested CycloneDX v1.6 Software Bill of Materials predicate
-gh attestation verify .\FUSE-win-x64.zip --owner KingSSIBAL --predicate-type https://cyclonedx.org/bom</code></pre>
+gh attestation verify .\FUSE-win-x64.zip --owner reijelagub --predicate-type https://cyclonedx.org/bom</code></pre>
         </div>
 
         <h3>3. Verify embedded Python Authenticode signatures offline</h3>
@@ -296,7 +296,7 @@ Get-AuthenticodeSignature .\FUSE-verified\FUSE\python\python.exe, .\FUSE-verifie
         <h3>4. Release Distribution &amp; Code Signing Status</h3>
         <p>Third-party Windows Authenticode code signing (e.g., SignPath Foundation HSM) is deferred until FUSE establishes an active user and maintainer community; current builds are unsigned verified via SHA-256 checksums and GitHub Attestations.</p>
         <ul>
-          <li><strong>Official distribution:</strong> Official Windows binaries are published exclusively via <a href="https://github.com/KingSSIBAL/FUSE/releases">GitHub Releases</a>.</li>
+          <li><strong>Official distribution:</strong> Official Windows binaries are published exclusively via <a href="https://github.com/reijelagub/FUSE/releases">GitHub Releases</a>.</li>
           <li><strong>Isolated CI provenance:</strong> Builds originate exclusively from the isolated <code>.github/workflows/release.yml</code> workflow on tagged commits reachable from <code>main</code> or <code>release/*</code>, paired with SLSA Build L2 provenance and CycloneDX SBOM attestations.</li>
           <li><strong>Privacy &amp; zero telemetry:</strong> FUSE is strictly offline-first with zero telemetry, zero analytics, zero auto-updaters, and zero non-loopback network egress (<code>NFR-S1</code>); binaries do not transfer personal data to external servers.</li>
         </ul>
@@ -448,8 +448,8 @@ Get-AuthenticodeSignature .\FUSE-verified\FUSE\python\python.exe, .\FUSE-verifie
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p><strong>FUSE v1.0.0</strong> · Offline Desktop Entity-Resolution Workbench · Created by <strong>Reijel C. Agub</strong> (<code>@KingSSIBAL</code>) · Licensed under <code>GPL-3.0-or-later</code>.</p>
-      <p><a href="index.html">Paper &amp; Architecture</a> · <a href="methodology.html">Statistical Methodology</a> · <a href="systems.html">Out-of-Core Systems &amp; B³</a> · <a href="benchmarks.html">Benchmark Suite</a> · <a href="cite.html">Cite &amp; Supply Chain</a> · <a href="https://github.com/KingSSIBAL/FUSE">GitHub Repository</a></p>
+      <p><strong>FUSE v1.0.0</strong> · Offline Desktop Entity-Resolution Workbench · Created by <strong>Reijel C. Agub</strong> (<code>@reijelagub</code>) · Licensed under <code>GPL-3.0-or-later</code>.</p>
+      <p><a href="index.html">Paper &amp; Architecture</a> · <a href="methodology.html">Statistical Methodology</a> · <a href="systems.html">Out-of-Core Systems &amp; B³</a> · <a href="benchmarks.html">Benchmark Suite</a> · <a href="cite.html">Cite &amp; Supply Chain</a> · <a href="https://github.com/reijelagub/FUSE">GitHub Repository</a></p>
     </div>
   </footer>
 </body>

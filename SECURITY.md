@@ -35,7 +35,7 @@ FUSE is an offline Windows x64 desktop workbench designed for sensitive record-l
 
 ## Verifying Releases
 
-Every release publishes Windows binaries with SHA-256 checksums (`CHECKSUMS.txt`), a CycloneDX v1.6 SBOM, and GitHub Attestations (SLSA Build Provenance + SBOM) on [GitHub Releases](https://github.com/KingSSIBAL/FUSE/releases). Third-party Windows Authenticode code signing is deferred until FUSE has an active community (see [Code Signing Status](#code-signing-status-deferred)).
+Every release publishes Windows binaries with SHA-256 checksums (`CHECKSUMS.txt`), a CycloneDX v1.6 SBOM, and GitHub Attestations (SLSA Build Provenance + SBOM) on [GitHub Releases](https://github.com/reijelagub/FUSE/releases). Third-party Windows Authenticode code signing is deferred until FUSE has an active community (see [Code Signing Status](#code-signing-status-deferred)).
 
 ### 1. Verify SHA-256 Checksums (`CHECKSUMS.txt`)
 
@@ -59,19 +59,19 @@ Get-AuthenticodeSignature -LiteralPath .\FUSE-<version>-win-x64-setup.exe, .\FUS
 
 ```powershell
 # Verify SLSA v1 build provenance attestation
-gh attestation verify FUSE-<version>-win-x64.zip --repo KingSSIBAL/FUSE
-gh attestation verify FUSE-<version>-win-x64-setup.exe --repo KingSSIBAL/FUSE
-gh attestation verify FUSE-<version>-win-x64.msi --repo KingSSIBAL/FUSE
+gh attestation verify FUSE-<version>-win-x64.zip --repo reijelagub/FUSE
+gh attestation verify FUSE-<version>-win-x64-setup.exe --repo reijelagub/FUSE
+gh attestation verify FUSE-<version>-win-x64.msi --repo reijelagub/FUSE
 
 # Verify CycloneDX SBOM attestation
-gh attestation verify FUSE-<version>-win-x64.zip --repo KingSSIBAL/FUSE --predicate-type https://cyclonedx.org/bom
+gh attestation verify FUSE-<version>-win-x64.zip --repo reijelagub/FUSE --predicate-type https://cyclonedx.org/bom
 ```
 
 ## Code Signing Status (Deferred)
 
 Third-party Windows Authenticode code signing (e.g., SignPath Foundation managed HSM) is **deferred** until FUSE builds an active user and maintainer community. Current builds are unsigned; the embedded Python runtime (`python.exe`, `python312.dll`) retains its upstream Python Software Foundation (PSF) Authenticode signatures verified during packaging.
 
-- **Official Distribution:** Official Windows binaries are published only on [GitHub Releases](https://github.com/KingSSIBAL/FUSE/releases).
+- **Official Distribution:** Official Windows binaries are published only on [GitHub Releases](https://github.com/reijelagub/FUSE/releases).
 - **Isolated CI Provenance:** Release builds come only from the isolated [`.github/workflows/release.yml`](.github/workflows/release.yml) workflow on tagged commits reachable from `main` or `release/*`, paired with SHA-256 `CHECKSUMS.txt`, SLSA Build L2 provenance, and CycloneDX v1.6 SBOM attestations.
 - **Privacy & Zero Telemetry:** FUSE runs offline with no telemetry, analytics, auto-updaters, or non-loopback network egress (`NFR-S1`); binaries do not send personal data to external servers.
 
