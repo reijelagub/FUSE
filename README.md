@@ -42,7 +42,7 @@ pwsh -File tools/build_portable.ps1
 | [**Formal Math Certificate (4 Pillars, 21/21)**](docs/perf/math_formal_cert.json) | Machine-readable Z3 SMT, exact enumeration/minimax, SymPy KKT, and `mpmath`/`scipy`/`networkx` oracle certificate (`just verify-formal`) |
 | [**Contributing Guide**](CONTRIBUTING.md) | Development setup, verification gates (`just check`), and PR checklist |
 | [**Code of Conduct**](CODE_OF_CONDUCT.md) | Community participation standards |
-| [**Academic Paper & Methodology**](https://kingssibal.github.io/FUSE/) | Research companion, Fellegi–Sunter & Extended B-Cubed interactive labs, and benchmark suite (`site/`) |
+| [**Academic Paper & Methodology**](https://reijelagub.github.io/FUSE/) | Research companion, Fellegi–Sunter & Extended B-Cubed interactive labs, and benchmark suite (`site/`) |
 | [`CITATION.cff`](CITATION.cff) | Machine-readable software citation metadata (`CFF 1.2.0`) |
 | [`LICENSE`](LICENSE) | GNU General Public License v3.0 or later (`GPL-3.0-or-later`) |
 | [`SECURITY.md`](SECURITY.md) | Offline desktop security model and private vulnerability reporting policy |
@@ -50,7 +50,7 @@ pwsh -File tools/build_portable.ps1
 
 ## Release Verification & Code Signing
 
-Official Windows binaries are published only on [GitHub Releases](https://github.com/KingSSIBAL/FUSE/releases), built from [`.github/workflows/release.yml`](.github/workflows/release.yml) with SHA-256 checksums (`CHECKSUMS.txt`), a CycloneDX v1.6 SBOM, and GitHub Attestations (SLSA Build L2 provenance + SBOM). FUSE runs offline with no telemetry, auto-updaters, or non-loopback network egress (`NFR-S1`).
+Official Windows binaries are published only on [GitHub Releases](https://github.com/reijelagub/FUSE/releases), built from [`.github/workflows/release.yml`](.github/workflows/release.yml) with SHA-256 checksums (`CHECKSUMS.txt`), a CycloneDX v1.6 SBOM, and GitHub Attestations (SLSA Build L2 provenance + SBOM). FUSE runs offline with no telemetry, auto-updaters, or non-loopback network egress (`NFR-S1`).
 
 Third-party Windows Authenticode code signing (e.g., SignPath Foundation HSM) is **deferred** until FUSE has an active community; current releases are unsigned and verified via checksums and GitHub Attestations. See [`SECURITY.md`](SECURITY.md#verifying-releases) for verification commands.
 

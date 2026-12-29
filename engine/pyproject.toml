@@ -32,7 +32,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/KingSSIBAL/FUSE"
+Repository = "https://github.com/reijelagub/FUSE"
 
 [dependency-groups]
 dev = [

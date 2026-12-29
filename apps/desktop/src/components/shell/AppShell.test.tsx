@@ -584,7 +584,7 @@ describe('TopBar, DocumentationDrawer & AboutModal navigation', () => {
 
     await user.click(screen.getByTestId('topbar-version-about-btn'));
     expect(await screen.findByText('Reijel C. Agub')).toBeInstanceOf(HTMLElement);
-    expect(screen.getByText('@KingSSIBAL')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('@reijelagub')).toBeInstanceOf(HTMLElement);
 
     await user.click(screen.getByRole('button', { name: 'Open documentation' }));
     expect(useUIStore.getState().activeModal).toBe('docs');

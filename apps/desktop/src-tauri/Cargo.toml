@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "FUSE Desktop Shell: Tauri 2 Process Lifecycle & Windows Job Object Supervisor"
 authors = ["Reijel C. Agub"]
 license = "GPL-3.0-or-later"
-repository = "https://github.com/KingSSIBAL/FUSE"
+repository = "https://github.com/reijelagub/FUSE"
 edition = "2021"
 publish = false
 

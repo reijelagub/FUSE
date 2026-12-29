@@ -1,7 +1,7 @@
 import { Lock, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react';
 
-export const REPO_URL = 'https://github.com/KingSSIBAL/FUSE';
-export const PAPER_URL = 'https://kingssibal.github.io/FUSE/';
+export const REPO_URL = 'https://github.com/reijelagub/FUSE';
+export const PAPER_URL = 'https://reijelagub.github.io/FUSE/';
 
 export interface SecurityGuaranteeRow {
   readonly id: string;
@@ -69,7 +69,7 @@ export const LICENSE_AND_SBOM_NOTES: readonly ComplianceNoticeRow[] = [
     id: 'gpl-source',
     title: 'GNU GPL-3.0-or-later & Corresponding Source',
     detail:
-      'FUSE is free software licensed under GPL-3.0-or-later. Complete Corresponding Source, lockfiles, and build scripts are published at https://github.com/KingSSIBAL/FUSE and referenced in the bundled LICENSE file.',
+      'FUSE is free software licensed under GPL-3.0-or-later. Complete Corresponding Source, lockfiles, and build scripts are published at https://github.com/reijelagub/FUSE and referenced in the bundled LICENSE file.',
   },
   {
     id: 'sbom-notices',

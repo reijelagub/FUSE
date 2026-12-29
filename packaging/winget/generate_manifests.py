@@ -1,4 +1,4 @@
-"""Reproducible WinGet 1.6.0 multi-file manifest generator for KingSSIBAL.FUSE."""
+"""Reproducible WinGet 1.6.0 multi-file manifest generator for reijelagub.FUSE."""
 
 from __future__ import annotations
 
@@ -11,11 +11,11 @@ from typing import Any
 
 import yaml
 
-PACKAGE_IDENTIFIER = "KingSSIBAL.FUSE"
+PACKAGE_IDENTIFIER = "reijelagub.FUSE"
 PACKAGE_NAME = "FUSE"
 PUBLISHER = "Reijel C. Agub"
-REPO_URL = "https://github.com/KingSSIBAL/FUSE"
-PUBLISHER_URL = "https://github.com/KingSSIBAL"
+REPO_URL = "https://github.com/reijelagub/FUSE"
+PUBLISHER_URL = "https://github.com/reijelagub"
 SUPPORT_URL = f"{REPO_URL}/issues"
 LICENSE_ID = "GPL-3.0-or-later"
 LICENSE_URL = f"{REPO_URL}/blob/main/LICENSE"
@@ -225,7 +225,7 @@ def _resolve_hash(explicit_hash: str | None, file_path: Path | None, label: str)
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Generate WinGet 1.6.0 manifests for KingSSIBAL.FUSE.")
+    parser = argparse.ArgumentParser(description="Generate WinGet 1.6.0 manifests for reijelagub.FUSE.")
     parser.add_argument("--version", required=True, help="Release semantic version (e.g. 0.7.0)")
     parser.add_argument("--exe-sha256", help="64-char SHA-256 hex digest for FUSE-<ver>-win-x64-setup.exe")
     parser.add_argument("--msi-sha256", help="64-char SHA-256 hex digest for FUSE-<ver>-win-x64.msi")
@@ -234,7 +234,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("packaging/winget/manifests/k/KingSSIBAL/FUSE"),
+        default=Path("packaging/winget/manifests/r/reijelagub/FUSE"),
         help="Base directory where <output-dir>/<version>/*.yaml manifests are written",
     )
     parser.add_argument("--dry-run", action="store_true", help="Validate and print manifests without writing files")

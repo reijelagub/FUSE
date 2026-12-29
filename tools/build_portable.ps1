@@ -82,7 +82,7 @@ FUSE: Offline Entity-Resolution Workbench
 1. Double-click FUSE.exe to launch (runs 100% offline).
 2. Projects and global settings live in %APPDATA%\FUSE. To run in self-contained USB/portable mode with zero host writes, create an empty portable.flag file beside FUSE.exe (all data, logs, and WebView2 state will stay inside .\data\).
 3. Licensed under GPL-3.0-or-later (see LICENSE, THIRD_PARTY_NOTICES.txt, and docs\licenses.md).
-4. Complete Corresponding Source and build scripts: https://github.com/KingSSIBAL/FUSE (see THIRD_PARTY_NOTICES.txt and sbom.cdx.json).
+4. Complete Corresponding Source and build scripts: https://github.com/reijelagub/FUSE (see THIRD_PARTY_NOTICES.txt and sbom.cdx.json).
 "@
 if ($EnablePortableMode) {
     Set-Content -Path (Join-Path $StageDir "portable.flag") -Encoding UTF8 -Value "Portable mode enabled: FUSE stores data, logs, and WebView2 state inside .\data\."

@@ -5,7 +5,7 @@
     "active": true,
     "targets": ["nsis", "msi"],
     "publisher": "Reijel C. Agub",
-    "homepage": "https://github.com/KingSSIBAL/FUSE",
+    "homepage": "https://github.com/reijelagub/FUSE",
     "copyright": "Copyright (c) 2026 Reijel C. Agub",
     "license": "GPL-3.0-or-later",
     "licenseFile": "../../../LICENSE",

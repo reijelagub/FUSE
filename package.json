@@ -7,7 +7,7 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/KingSSIBAL/FUSE.git"
+    "url": "https://github.com/reijelagub/FUSE.git"
   },
   "scripts": {
     "dev": "pnpm --filter @fused/desktop dev",

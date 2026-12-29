@@ -189,13 +189,13 @@ if ($exeSig.Status -ne "Valid" -or -not $exeSig.TimeStamperCertificate) {
 }
 
 # 3. Verify GitHub Attestations (SLSA Build L2 provenance + CycloneDX SBOM)
-gh attestation verify "FUSE-$Ver-win-x64.zip" --repo KingSSIBAL/FUSE
-gh attestation verify "FUSE-$Ver-win-x64-setup.exe" --repo KingSSIBAL/FUSE
-gh attestation verify "FUSE-$Ver-win-x64.msi" --repo KingSSIBAL/FUSE
+gh attestation verify "FUSE-$Ver-win-x64.zip" --repo reijelagub/FUSE
+gh attestation verify "FUSE-$Ver-win-x64-setup.exe" --repo reijelagub/FUSE
+gh attestation verify "FUSE-$Ver-win-x64.msi" --repo reijelagub/FUSE
 
-gh attestation verify "FUSE-$Ver-win-x64.zip" --repo KingSSIBAL/FUSE --predicate-type https://cyclonedx.org/bom
-gh attestation verify "FUSE-$Ver-win-x64-setup.exe" --repo KingSSIBAL/FUSE --predicate-type https://cyclonedx.org/bom
-gh attestation verify "FUSE-$Ver-win-x64.msi" --repo KingSSIBAL/FUSE --predicate-type https://cyclonedx.org/bom
+gh attestation verify "FUSE-$Ver-win-x64.zip" --repo reijelagub/FUSE --predicate-type https://cyclonedx.org/bom
+gh attestation verify "FUSE-$Ver-win-x64-setup.exe" --repo reijelagub/FUSE --predicate-type https://cyclonedx.org/bom
+gh attestation verify "FUSE-$Ver-win-x64.msi" --repo reijelagub/FUSE --predicate-type https://cyclonedx.org/bom
 
 # 4. Verify GPL-3.0 legal bundle & Corresponding Source notice inside portable archive
 foreach ($req in @("LICENSE", "THIRD_PARTY_NOTICES.txt", "docs\licenses.md", "sbom.cdx.json")) {
@@ -248,7 +248,7 @@ Embedded-Python Windows executables can trigger heuristic SmartScreen or Defende
    - `FUSE-<ver>-win-x64.msi`
 2. Open **Microsoft Security Intelligence File Submission** (`https://www.microsoft.com/en-us/wdsi/filesubmission`).
 3. Sign in and select **Software developer**.
-4. Upload each binary individually (up to portal size limit; include the SHA-256 hash and release URL `https://github.com/KingSSIBAL/FUSE/releases/tag/v<ver>` in notes).
+4. Upload each binary individually (up to portal size limit; include the SHA-256 hash and release URL `https://github.com/reijelagub/FUSE/releases/tag/v<ver>` in notes).
 5. Select **Incorrectly detected as malware/PUA** (or **SmartScreen / reputation review**), confirm Authenticode signature details (when signed), and record the submission tracking IDs.
 6. After Microsoft resolves the submissions as **Clean**, verify locally on a clean Windows 11 24H2 VM:
 
@@ -264,7 +264,7 @@ Confirm zero threat detections and clean SmartScreen launch before publishing GA
 
 ## 7. `winget-pkgs` PR Procedure
 
-`release.yml` automatically generates validated WinGet 1.6.0 manifests (`KingSSIBAL.FUSE`) and uploads them as the `fuse-winget-manifests` workflow artifact.
+`release.yml` automatically generates validated WinGet 1.6.0 manifests (`reijelagub.FUSE`) and uploads them as the `fuse-winget-manifests` workflow artifact.
 
 ### Generate or Refresh Manifests Locally
 
@@ -278,9 +278,9 @@ uv run --frozen --directory engine python ../packaging/winget/generate_manifests
 ```
 
 This writes three files under `release-verify\winget\<ver>\`:
-- `KingSSIBAL.FUSE.yaml`
-- `KingSSIBAL.FUSE.locale.en-US.yaml`
-- `KingSSIBAL.FUSE.installer.yaml`
+- `reijelagub.FUSE.yaml`
+- `reijelagub.FUSE.locale.en-US.yaml`
+- `reijelagub.FUSE.installer.yaml`
 
 ### Validate & Submit PR to `microsoft/winget-pkgs`
 
@@ -293,10 +293,10 @@ winget validate --manifest ".\release-verify\winget\$Ver"
 # winget install --manifest ".\release-verify\winget\$Ver"
 
 # 3. Copy into a fork of microsoft/winget-pkgs and open PR
-# Target path: manifests/k/KingSSIBAL/FUSE/<ver>/
-# Commit title: "New version: KingSSIBAL.FUSE version <ver>"
+# Target path: manifests/r/reijelagub/FUSE/<ver>/
+# Commit title: "New version: reijelagub.FUSE version <ver>"
 # Alternatively, use wingetcreate:
-# wingetcreate submit --prtitle "New version: KingSSIBAL.FUSE version $Ver" ".\release-verify\winget\$Ver"
+# wingetcreate submit --prtitle "New version: reijelagub.FUSE version $Ver" ".\release-verify\winget\$Ver"
 ```
 
 ---

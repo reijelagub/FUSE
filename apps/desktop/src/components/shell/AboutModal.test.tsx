@@ -135,7 +135,7 @@ describe('AboutModal Overview tab, attribution, clipboard payloads & actions', (
     expect(screen.getByTestId('about-version-pill').textContent).toBe('v0.5.0');
     expect(screen.getByText('GPL-3.0-or-later')).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('Reijel C. Agub')).toBeInstanceOf(HTMLElement);
-    expect(screen.getByText('@KingSSIBAL')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('@reijelagub')).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('Creator & lead engineer · Copyright © 2026 Reijel C. Agub')).toBeInstanceOf(HTMLElement);
 
     expect(screen.getByText('Zero runtime network calls')).toBeInstanceOf(HTMLElement);
@@ -149,16 +149,16 @@ describe('AboutModal Overview tab, attribution, clipboard payloads & actions', (
       '  version = {0.5.0},',
       '  year = {2026},',
       '  license = {GPL-3.0-or-later},',
-      '  url = {https://github.com/KingSSIBAL/FUSE}',
+      '  url = {https://github.com/reijelagub/FUSE}',
       '}',
     ].join('\n');
     expect(screen.getByTestId('about-bibtex-pre').textContent).toBe(expectedBibtex);
 
     await user.click(screen.getByRole('button', { name: 'Copy repo URL' }));
-    await waitFor(() => expect(copySpy).toHaveBeenCalledWith('https://github.com/KingSSIBAL/FUSE'));
+    await waitFor(() => expect(copySpy).toHaveBeenCalledWith('https://github.com/reijelagub/FUSE'));
 
     await user.click(screen.getByRole('button', { name: 'Copy paper URL' }));
-    await waitFor(() => expect(copySpy).toHaveBeenCalledWith('https://kingssibal.github.io/FUSE/'));
+    await waitFor(() => expect(copySpy).toHaveBeenCalledWith('https://reijelagub.github.io/FUSE/'));
 
     await user.click(screen.getByRole('button', { name: 'Copy BibTeX' }));
     await waitFor(() => expect(copySpy).toHaveBeenCalledWith(expectedBibtex));

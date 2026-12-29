@@ -371,7 +371,7 @@ def test_check_academic_site_real_repo_and_case_insensitive_schemes(tmp_path: Pa
         ".a{background:url('DATA:image/gif;base64,R0lGODlhAQABAAAAACw=');clip-path:url(#top);}\n", encoding="utf-8"
     )
     links = (
-        '<a href="HTTPS://github.com/KingSSIBAL/FUSE">Repo</a>'
+        '<a href="HTTPS://github.com/reijelagub/FUSE">Repo</a>'
         '<a href="HTTP://example.org/doc">Http</a>'
         '<a href="MAILTO:test@example.edu">Mail</a>'
         '<a href="methodology.html#fs-lab">Lab</a>'
@@ -836,7 +836,7 @@ def test_w3_s5_07_third_party_notices_portable_staging_and_release_gate() -> Non
         "BSD-3-Clause",
         "OFL-1.1",
         "Corresponding Source",
-        "https://github.com/KingSSIBAL/FUSE",
+        "https://github.com/reijelagub/FUSE",
         f"v{_live_repo_version()[0]}",
         "sbom.cdx.json",
     ):
