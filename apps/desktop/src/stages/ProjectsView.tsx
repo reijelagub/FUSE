@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, Group, NativeSelect, NumberInput, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { AlertTriangle, FolderOpen, HelpCircle, LogOut, RefreshCw } from 'lucide-react';
+import { AlertTriangle, FolderOpen, HelpCircle, LogOut, RefreshCw, Upload } from 'lucide-react';
 import { unwrap } from '@/api/client';
 import { listProjectDatasetsApiV1ProjectsDatasetsGet } from '@/api/generated/endpoints';
 import type { BenchmarkDatasetInfo } from '@/api/generated/model';
@@ -21,6 +21,7 @@ import {
 } from '@/state/useUIStore';
 import { NewProjectWizard, type NewProjectWizardProps } from './projects/NewProjectWizard';
 import { PresetModal } from './projects/PresetModal';
+import { ProfileImportModal } from './projects/ProfileImportModal';
 import { ProjectList, type ProjectListProps } from './projects/ProjectList';
 import {
   normalizePath,
@@ -56,6 +57,7 @@ export function ProjectsView(): React.JSX.Element {
   const [showIntro, setShowIntro] = useState(false);
   const [showNewWizard, setShowNewWizard] = useState(false);
   const [showPresetModal, setShowPresetModal] = useState(false);
+  const [showProfileImport, setShowProfileImport] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const {
     projectsList,
@@ -177,6 +179,7 @@ export function ProjectsView(): React.JSX.Element {
         loadingPresetId={loadingPresetId}
         onLoadPreset={(p) => void handleLoadPreset(p, () => setShowPresetModal(false))}
       />
+      <ProfileImportModal opened={showProfileImport} onClose={() => setShowProfileImport(false)} />
       {status === 'error' && (
         <Card withBorder padding="sm" role="alert" className="border-destructive/40 bg-destructive-tint">
           <Group justify="space-between">
@@ -280,6 +283,15 @@ export function ProjectsView(): React.JSX.Element {
                   }
                 }}
               />
+              <Button
+                size="xs"
+                variant="default"
+                data-testid="open-profile-import-btn"
+                leftSection={<Upload className="w-3.5 h-3.5" />}
+                onClick={() => setShowProfileImport(true)}
+              >
+                Import Profile
+              </Button>
               <Button
                 size="xs"
                 variant="default"

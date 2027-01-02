@@ -39,6 +39,8 @@ from .ingest_projects import ProjectConfigDetailResponse as ProjectConfigDetailR
 from .ingest_projects import ProjectCreateRequest as ProjectCreateRequest
 from .ingest_projects import ProjectDetailSummary as ProjectDetailSummary
 from .ingest_projects import ProjectOpenRequest as ProjectOpenRequest
+from .ingest_projects import ProjectProfileImportRequest as ProjectProfileImportRequest
+from .ingest_projects import ProjectProfileImportResponse as ProjectProfileImportResponse
 from .ingest_projects import ProjectSettings as ProjectSettings
 from .ingest_projects import ProjectStagesResponse as ProjectStagesResponse
 from .ingest_projects import ProjectStatusDetailResponse as ProjectStatusDetailResponse

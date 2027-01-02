@@ -100,7 +100,7 @@ _NEG_NAMES: dict[str, tuple[str, ...]] = {
     "email": ("email_verified", "is_email", "has_email"),
     "phone": ("phone_verified", "has_phone", "is_phone"),
 }
-_NORM_RAW = "email:trim lower|phone:trim phone_e164|person_name:trim strip_accents title double_metaphone|date:trim date_iso|datetime:trim date_iso|url:trim lower|ip_address:trim lower|postal_code:trim upper|numeric_id:trim|uuid:trim lower|boolean:trim lower|categorical:trim upper|free_text:trim collapse_spaces|address:trim title collapse_spaces|company_name:trim strip_accents upper|numeric:trim|unknown:"
+_NORM_RAW = "email:trim lower|phone:trim phone_e164|person_name:trim strip_accents title double_metaphone|date:trim date_iso|datetime:trim date_iso|url:trim lower|ip_address:trim lower|postal_code:trim upper|numeric_id:trim|uuid:trim lower|boolean:trim lower|categorical:trim upper|free_text:trim collapse_spaces|address:trim title collapse_spaces|company_name:trim strip_accents strip_dba_boilerplate strip_company_suffixes upper|numeric:trim|unknown:"
 _NORMS: dict[str, list[str]] = {k: v.split() for part in _NORM_RAW.split("|") for k, v in [part.split(":", 1)]}
 # Prefer more specific structured semantic types on equal-confidence ties (PR43-99).
 _SEMANTIC_TIE_PRIORITY: dict[str, int] = {

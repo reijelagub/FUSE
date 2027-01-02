@@ -94,6 +94,8 @@ import type {
   ProjectCreateRequest,
   ProjectDetailSummary,
   ProjectOpenRequest,
+  ProjectProfileImportRequest,
+  ProjectProfileImportResponse,
   ProjectSettings,
   ProjectStagesResponse,
   ProjectStatusDetailResponse,
@@ -184,6 +186,8 @@ export const getGetProjectConfigApiV1ProjectsConfigGetResponseMock = (overrideRe
       },null,]), ground_truth_columns: faker.helpers.arrayElement([Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => (faker.string.alpha({length: {min: 10, max: 20}}))),null,]), file_size_bytes: faker.helpers.arrayElement([faker.number.int({min: 0}),null,]), ingested_at: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), status: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), table: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), table_name: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), alias: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), incremental_delta: faker.helpers.arrayElement([faker.datatype.boolean(),null,])}))} : {}), ...(faker.datatype.boolean() ? {macros: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), name: faker.string.alpha({length: {min: 10, max: 20}}), input_column: faker.string.alpha({length: {min: 10, max: 20}}), output_column: faker.string.alpha({length: {min: 10, max: 20}}), ...(faker.datatype.boolean() ? {steps: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({type: faker.string.alpha({length: {min: 1, max: 20}}), ...(faker.datatype.boolean() ? {params: {}} : {}), enabled: faker.datatype.boolean()}))} : {})}))} : {}), ...(faker.datatype.boolean() ? {blocking: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 1, max: 20}}), rule_sql: faker.string.alpha({length: {min: 1, max: 20}}), description: faker.string.alpha({length: {min: 10, max: 20}}), enabled: faker.datatype.boolean(), arrays_to_explode: faker.helpers.arrayElement([Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => (faker.string.alpha({length: {min: 10, max: 20}}))),null,])}))} : {}), ...(faker.datatype.boolean() ? {comparisons: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({output_column_name: faker.string.alpha({length: {min: 10, max: 20}}), ...(faker.datatype.boolean() ? {comparison_levels: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({sql_condition: faker.string.alpha({length: {min: 10, max: 20}}), label: faker.string.alpha({length: {min: 10, max: 20}}), label_for_charts: faker.string.alpha({length: {min: 10, max: 20}}), is_null_level: faker.datatype.boolean(), tf_adjustment: faker.datatype.boolean(), tf_adjustment_column: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), tf_adjustment_weight: faker.helpers.arrayElement([faker.number.float({fractionDigits: 2}),null,]), tf_minimum_u_value: faker.helpers.arrayElement([faker.number.float({fractionDigits: 2}),null,]), disable_tf_exact_match_detection: faker.datatype.boolean(), m_probability: faker.helpers.arrayElement([faker.number.float({min: 0, max: 1, fractionDigits: 2}),null,]), u_probability: faker.helpers.arrayElement([faker.number.float({min: 0, max: 1, fractionDigits: 2}),null,]), fix_m_probability: faker.datatype.boolean(), fix_u_probability: faker.datatype.boolean()}))} : {}), comparison_description: faker.string.alpha({length: {min: 10, max: 20}})}))} : {}), ...(faker.datatype.boolean() ? {deterministic_matching_rules: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => (faker.string.alpha({length: {min: 10, max: 20}})))} : {}), ...(faker.datatype.boolean() ? {libraries: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), category: faker.string.alpha({length: {min: 10, max: 20}}), term: faker.string.alpha({length: {min: 10, max: 20}}), canonical: faker.string.alpha({length: {min: 10, max: 20}}), ...(faker.datatype.boolean() ? {variants: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => (faker.string.alpha({length: {min: 10, max: 20}})))} : {}), scope: faker.helpers.arrayElement(['project','global'] as const), created_at: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,]), updated_at: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}),null,])}))} : {}), ...(faker.datatype.boolean() ? {semantic_types: {
         [faker.string.alphanumeric(5)]: faker.string.alpha({length: {min: 10, max: 20}})
       }} : {}), governor_memory_limit_mb: faker.helpers.arrayElement([faker.number.int(),null,]), governor_threads: faker.helpers.arrayElement([faker.number.int(),null,]), default_reviewer: faker.string.alpha({length: {min: 10, max: 20}}), seed: faker.number.int({min: 0, max: 2147483647}), ...overrideResponse})
+
+export const getImportProjectProfileApiV1ProjectsProfileImportPostResponseMock = (overrideResponse: Partial<Extract<ProjectProfileImportResponse, object>> = {}): ProjectProfileImportResponse => ({status: "imported", macros_imported: faker.number.int({min: 0}), blocking_rules_imported: faker.number.int({min: 0}), comparisons_imported: faker.number.int({min: 0}), libraries_imported: faker.number.int({min: 0}), semantic_types_imported: faker.number.int({min: 0}), deterministic_rules_imported: faker.number.int({min: 0}), ...(faker.datatype.boolean() ? {applied_sections: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => (faker.string.alpha({length: {min: 10, max: 20}})))} : {}), ...(faker.datatype.boolean() ? {missing_columns: Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => (faker.string.alpha({length: {min: 10, max: 20}})))} : {}), ...overrideResponse})
 
 export const getListProjectDatasetsApiV1ProjectsDatasetsGetResponseMock = (overrideResponse?: BenchmarkDatasetInfo[]): BenchmarkDatasetInfo[] => (overrideResponse ?? Array.from({ length: faker.number.int({min: 1, max: 10}) }, (_, i) => i + 1).map(() => ({name: faker.string.alpha({length: {min: 10, max: 20}}), description: faker.string.alpha({length: {min: 10, max: 20}}), row_count: faker.number.int(), cluster_count: faker.number.int(), mode: faker.string.alpha({length: {min: 10, max: 20}}), has_ground_truth: faker.datatype.boolean()})))
 
@@ -587,6 +591,18 @@ export const getGetProjectConfigApiV1ProjectsConfigGetMockHandler = (overrideRes
     return HttpResponse.json(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
     : getGetProjectConfigApiV1ProjectsConfigGetResponseMock(),
+      { status: 200
+      })
+  }, options)
+}
+
+export const getImportProjectProfileApiV1ProjectsProfileImportPostMockHandler = (overrideResponse?: ProjectProfileImportResponse | ((info: Parameters<HttpResponseResolver<PathParams, ProjectProfileImportRequest>>[0]) => Promise<ProjectProfileImportResponse> | ProjectProfileImportResponse), options?: RequestHandlerOptions) => {
+  return http.post<PathParams, ProjectProfileImportRequest>('*/api/v1/projects/profile/import', async (info: Parameters<HttpResponseResolver<PathParams, ProjectProfileImportRequest>>[0]) => {
+
+
+    return HttpResponse.json(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getImportProjectProfileApiV1ProjectsProfileImportPostResponseMock(),
       { status: 200
       })
   }, options)
@@ -1615,6 +1631,7 @@ export const getFUSEEngineAPIMock = () => [
   getGetProjectStagesApiV1ProjectsStagesGetMockHandler(),
   getUpdateProjectSettingsApiV1ProjectsSettingsPutMockHandler(),
   getGetProjectConfigApiV1ProjectsConfigGetMockHandler(),
+  getImportProjectProfileApiV1ProjectsProfileImportPostMockHandler(),
   getListProjectDatasetsApiV1ProjectsDatasetsGetMockHandler(),
   getLoadProjectDatasetApiV1ProjectsDatasetsDatasetIdLoadPostMockHandler(),
   getListTablesApiV1TablesGetMockHandler(),

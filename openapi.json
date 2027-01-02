@@ -1142,6 +1142,70 @@
         }
       }
     },
+    "/api/v1/projects/profile/import": {
+      "post": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Import Project Profile",
+        "operationId": "import_project_profile_api_v1_projects_profile_import_post",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectProfileImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectProfileImportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/projects/datasets": {
       "get": {
         "tags": [
@@ -12998,6 +13062,124 @@
           "path"
         ],
         "title": "ProjectOpenRequest"
+      },
+      "ProjectProfileImportRequest": {
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Path"
+          },
+          "import_macros": {
+            "type": "boolean",
+            "title": "Import Macros",
+            "default": true
+          },
+          "import_blocking": {
+            "type": "boolean",
+            "title": "Import Blocking",
+            "default": true
+          },
+          "import_comparisons": {
+            "type": "boolean",
+            "title": "Import Comparisons",
+            "default": true
+          },
+          "import_libraries": {
+            "type": "boolean",
+            "title": "Import Libraries",
+            "default": true
+          },
+          "import_semantic_types": {
+            "type": "boolean",
+            "title": "Import Semantic Types",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProjectProfileImportRequest"
+      },
+      "ProjectProfileImportResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "imported",
+            "title": "Status",
+            "default": "imported"
+          },
+          "macros_imported": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Macros Imported",
+            "default": 0
+          },
+          "blocking_rules_imported": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Blocking Rules Imported",
+            "default": 0
+          },
+          "comparisons_imported": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Comparisons Imported",
+            "default": 0
+          },
+          "libraries_imported": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Libraries Imported",
+            "default": 0
+          },
+          "semantic_types_imported": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Semantic Types Imported",
+            "default": 0
+          },
+          "deterministic_rules_imported": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Deterministic Rules Imported",
+            "default": 0
+          },
+          "applied_sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Applied Sections"
+          },
+          "missing_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Columns"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProjectProfileImportResponse"
       },
       "ProjectSettings": {
         "properties": {

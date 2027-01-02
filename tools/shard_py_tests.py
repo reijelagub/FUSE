@@ -91,6 +91,7 @@ _MEASURED_WEIGHT_MS: dict[str, int] = {
     "tests/unit/test_blocking_rules.py": 4_343,
     "tests/integration/test_ingest_profile_flow.py": 4_200,
     "tests/integration/test_reopen_recovery.py": 3_891,
+    "tests/unit/test_company_suffix_and_profile_import.py": 3_600,
     "tests/unit/test_storage_resilience.py": 3_463,
     "tests/unit/test_guards_and_schemas.py": 3_148,
     "tests/integration/test_multi_source_link_and_dedupe.py": 2_759,

@@ -824,7 +824,7 @@ def test_pr43_99_five_digit_us_zip_codes_classify_as_postal_code_not_phone() -> 
         ("categorical", ["trim", "upper"]),
         ("free_text", ["trim", "collapse_spaces"]),
         ("address", ["trim", "title", "collapse_spaces"]),
-        ("company_name", ["trim", "strip_accents", "upper"]),
+        ("company_name", ["trim", "strip_accents", "strip_dba_boilerplate", "strip_company_suffixes", "upper"]),
         ("numeric", ["trim"]),
         ("unknown", []),
         ("unregistered_type", []),
