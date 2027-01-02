@@ -5,7 +5,6 @@ from __future__ import annotations
 import contextlib
 import json
 from collections.abc import Mapping
-from dataclasses import dataclass
 from typing import Any
 
 from fastapi import APIRouter, Depends, status
@@ -31,18 +30,20 @@ from fused_engine.storage.store import ProjectStore
 
 router = APIRouter(tags=["Projects"], dependencies=[Depends(verify_token)])
 
-_MAX_PROFILE_BYTES = 10 * 1024 * 1024
+_MAX_PROFILE_BYTES = 10_485_760
 _COMPARISON_LEVEL_FIELDS = frozenset(ComparisonLevel.model_fields)
 
 
-@dataclass(slots=True)
 class _ParsedProfile:
-    macros: list[MacroDefinition] | None = None
-    blocking: list[BlockingRule] | None = None
-    comparisons: list[ComparisonConfig] | None = None
-    libraries: list[dict[str, Any]] | None = None
-    semantic_types: dict[str, str] | None = None
-    deterministic_rules: list[str] | None = None
+    __slots__ = ("blocking", "comparisons", "deterministic_rules", "libraries", "macros", "semantic_types")
+
+    def __init__(self) -> None:
+        self.macros: list[MacroDefinition] | None = None
+        self.blocking: list[BlockingRule] | None = None
+        self.comparisons: list[ComparisonConfig] | None = None
+        self.libraries: list[dict[str, Any]] | None = None
+        self.semantic_types: dict[str, str] | None = None
+        self.deterministic_rules: list[str] | None = None
 
 
 def _load_profile_payload(req: ProjectProfileImportRequest) -> dict[str, Any]:
@@ -67,7 +68,7 @@ def _load_profile_payload(req: ProjectProfileImportRequest) -> dict[str, Any]:
         raise prob(
             status.HTTP_422_UNPROCESSABLE_CONTENT,
             "PROFILE_TOO_LARGE",
-            f"Profile file exceeds the {_MAX_PROFILE_BYTES // (1024 * 1024)} MB limit.",
+            "Profile file exceeds the 10 MB limit.",
             "Import a smaller JSON profile containing only setup configuration.",
         )
     try:
@@ -114,13 +115,14 @@ def _parse_macros(raw: object, syn_store: SynonymStore) -> list[MacroDefinition]
 
 
 def _coerce_blocking_rule(item: object, idx: int) -> BlockingRule:
+    default_id = f"imported_br_{idx + 1}"
     if isinstance(item, str):
-        return BlockingRule(id=f"imported_br_{idx + 1}", rule_sql=item.strip())
+        return BlockingRule(id=default_id, rule_sql=item.strip())
     if isinstance(item, Mapping):
         rule_sql = str(item.get("rule_sql") or item.get("blocking_rule") or "").strip()
         arrays = item.get("arrays_to_explode")
         return BlockingRule(
-            id=str(item.get("id") or f"imported_br_{idx + 1}"),
+            id=str(item.get("id") or default_id),
             rule_sql=rule_sql,
             description=str(item.get("description") or ""),
             enabled=bool(item.get("enabled", True)),
@@ -249,7 +251,7 @@ def _parse_semantic_types(raw: object) -> dict[str, str]:
         col_s, st_s = str(col).strip(), str(stype).strip()
         if not col_s or not st_s:
             continue
-        leaf = col_s.rsplit(".", 1)[-1]
+        leaf = col_s.rpartition(".")[2]
         require_col(leaf, "column")
         out[col_s] = st_s
     return out
@@ -337,7 +339,7 @@ def _detect_missing_columns(cfg: Mapping[str, Any], parsed: _ParsedProfile) -> l
     derived = {
         m.output_column.lower() for m in (parsed.macros or ()) if m.output_column.lower() != m.input_column.lower()
     }
-    available = known | derived
+    available = known.union(derived)
     refs = [
         *(m.input_column for m in (parsed.macros or ())),
         *(c.output_column_name for c in (parsed.comparisons or ())),
