@@ -327,8 +327,8 @@ def _cached_slt_template_parts(lt_dir_str: str, mount_preds: bool) -> tuple[str,
     slt_js = assets["slt.js"]
     for old, new in _SLT_CUSTOM_UID_PATCHES:
         if old not in slt_js:
-            raise RuntimeError(f"Unexpected slt.js format; missing patch anchor: {old[:80]!r}")
-        slt_js = slt_js.replace(old, new, 1)
+            raise RuntimeError(f"Unexpected slt.js format; missing patch anchor: {old!r}")
+        slt_js = slt_js.replace(old, new)
     static_td: dict[str, str] = {
         "slt": slt_js,
         "d3": assets["d3.js"],

@@ -166,6 +166,7 @@ def test_slt_custom_unique_id_injects_column_name_in_cell_mapper(tmp_path: Path)
     """Verify patched slt.js maps, updates, and shades custom-UID rows without self-match borders, and fails fast on drift."""
     from fused_engine.splink_layer.slt_scoring import html_render
 
+    html_render._cached_slt_template_parts.cache_clear()
     settings = {"unique_id_column_name": "rec_id", "link_type": "dedupe_only", "comparisons": [_exact("fn")]}
     rec = {"rec_id_l": "1", "rec_id_r": "2", "fn_l": "Alice", "fn_r": "Alicia"}
     rendered = render_labelling_tool_html([rec], settings, nonce="cust_uid_1234567890", holdout_locked=True)
