@@ -14,6 +14,7 @@ export type MacroStepType =
   | 'double_metaphone'
   | 'soundex'
   | 'strip_dba_boilerplate'
+  | 'strip_company_suffixes'
   | 'rare_token_idf'
   | 'org_simhash_128'
   | 'custom_sql';
@@ -129,6 +130,11 @@ export const MACRO_STEP_CATALOG: readonly MacroPreset[] = [
     description: 'Strip trailing DBA, D/B/A, doing business under/as, and T/A clauses in-place',
   },
   {
+    stepType: 'strip_company_suffixes',
+    label: 'Strip Corporate Suffixes',
+    description: 'Strip trailing legal forms (Inc., LLC, Corp., Ltd., GmbH, OPC, Pty Ltd, etc.) in-place',
+  },
+  {
     stepType: 'rare_token_idf',
     label: 'Rare-Token IDF',
     description: 'Extract top-2 rare tokens (2 <= df <= 200) into _rare_tokens for arrays_to_explode blocking',
@@ -182,6 +188,10 @@ const ALIAS_GROUPS: ReadonlyArray<[MacroStepType, string[]]> = [
   ['double_metaphone', ['double_metaphone', 'dmeta']],
   ['soundex', ['soundex']],
   ['strip_dba_boilerplate', ['strip_dba_boilerplate', 'strip_dba', 'dba_strip']],
+  [
+    'strip_company_suffixes',
+    ['strip_company_suffixes', 'strip_corp_suffix', 'strip_legal_suffix', 'clean_company_suffixes'],
+  ],
   ['rare_token_idf', ['rare_token_idf', 'idf_rare_tokens', 'b1_idf']],
   ['org_simhash_128', ['org_simhash_128', 'simhash_128', 's2_br']],
   ['custom_sql', ['custom_sql']],

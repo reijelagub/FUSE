@@ -13,6 +13,7 @@ import sqlglot
 from sqlglot import exp
 
 from fused_engine.libraries import compile_nfkc_sql, compile_synonym_replace_sql
+from fused_engine.normalize.company_suffix import compile_strip_company_suffixes_sql
 from fused_engine.normalize.dba import compile_strip_dba_sql
 from fused_engine.normalize.org_signature import ORG_SIMHASH_STEP, validate_org_simhash_params
 from fused_engine.sqlutil import escape_identifier, sql_str, validate_where_clause
@@ -33,6 +34,8 @@ _AL = (
     "unicode_normalize:nfkc|phone:phone_e164|phone_standardize:phone_e164|"
     "e164:phone_e164|email:email_rfc5321|email_standardize:email_rfc5321|"
     "rfc5321:email_rfc5321|strip_dba:strip_dba_boilerplate|dba_strip:strip_dba_boilerplate|"
+    "strip_corp_suffix:strip_company_suffixes|strip_legal_suffix:strip_company_suffixes|"
+    "clean_company_suffixes:strip_company_suffixes|"
     "idf_rare_tokens:rare_token_idf|b1_idf:rare_token_idf|"
     "simhash_128:org_simhash_128|s2_br:org_simhash_128"
 )
@@ -175,6 +178,7 @@ STEP_REGISTRY: dict[str, Callable[[str, dict[str, Any]], str]] = {
     "double_metaphone": lambda e, p: _DM.format(e, "" if is_array_step("dmeta", p) else "[1]"),
     "email_rfc5321": lambda e, p: _EM.format(e) if _b(p.get("strip_tag")) else f"LOWER(TRIM({e}))",
     "strip_dba_boilerplate": compile_strip_dba_sql,
+    "strip_company_suffixes": compile_strip_company_suffixes_sql,
     "rare_token_idf": lambda e, _p: (
         f"CASE WHEN ({e}) IS NULL THEN CAST(NULL AS VARCHAR[]) ELSE CAST([] AS VARCHAR[]) END"
     ),

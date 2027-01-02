@@ -14,6 +14,8 @@ from fused_engine.api.routers.projects_crud import list_recent_projects as list_
 from fused_engine.api.routers.projects_crud import open_project as open_project
 from fused_engine.api.routers.projects_crud import router as _crud_router
 from fused_engine.api.routers.projects_crud import update_project_settings as update_project_settings
+from fused_engine.api.routers.projects_crud.profile_import import import_project_profile as import_project_profile
+from fused_engine.api.routers.projects_crud.profile_import import router as _profile_import_router
 from fused_engine.api.routers.projects_query import SORTED_OFFSET_CAP as SORTED_OFFSET_CAP
 from fused_engine.api.routers.projects_query import execute_query as execute_query
 from fused_engine.api.routers.projects_query import get_table_schema as get_table_schema
@@ -24,7 +26,7 @@ from fused_engine.api.routers.projects_query import query_grid as query_grid
 from fused_engine.api.routers.projects_query import router as _query_router
 
 router = APIRouter()
-for _sub in (_crud_router, _query_router):
+for _sub in (_crud_router, _profile_import_router, _query_router):
     router.include_router(_sub)
 
 __all__ = [
@@ -37,6 +39,7 @@ __all__ = [
     "get_project_stages",
     "get_project_status",
     "get_table_schema",
+    "import_project_profile",
     "list_project_datasets",
     "list_recent_projects",
     "list_tables",

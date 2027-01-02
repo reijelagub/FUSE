@@ -428,3 +428,25 @@ class ProjectConfigDetailResponse(FuseBaseModel):
     governor_threads: int | None = None
     default_reviewer: str = "reviewer"
     seed: int = Field(default=42, ge=0, le=2_147_483_647)
+
+
+class ProjectProfileImportRequest(FuseBaseModel):
+    profile: dict[str, CoercedJsonValue] | None = None
+    file_path: str | None = None
+    import_macros: bool = True
+    import_blocking: bool = True
+    import_comparisons: bool = True
+    import_libraries: bool = True
+    import_semantic_types: bool = True
+
+
+class ProjectProfileImportResponse(FuseBaseModel):
+    status: Literal["imported"] = "imported"
+    macros_imported: int = Field(default=0, ge=0)
+    blocking_rules_imported: int = Field(default=0, ge=0)
+    comparisons_imported: int = Field(default=0, ge=0)
+    libraries_imported: int = Field(default=0, ge=0)
+    semantic_types_imported: int = Field(default=0, ge=0)
+    deterministic_rules_imported: int = Field(default=0, ge=0)
+    applied_sections: list[str] = Field(default_factory=list)
+    missing_columns: list[str] = Field(default_factory=list)

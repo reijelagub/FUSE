@@ -129,6 +129,8 @@ import type {
   ProjectCreateRequest,
   ProjectDetailSummary,
   ProjectOpenRequest,
+  ProjectProfileImportRequest,
+  ProjectProfileImportResponse,
   ProjectSettings,
   ProjectStagesResponse,
   ProjectStatusDetailResponse,
@@ -2115,6 +2117,97 @@ export function useGetProjectConfigApiV1ProjectsConfigGet<TData = Awaited<Return
 
 
 
+
+export type importProjectProfileApiV1ProjectsProfileImportPostResponse200 = {
+  data: ProjectProfileImportResponse
+  status: 200
+}
+
+export type importProjectProfileApiV1ProjectsProfileImportPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type importProjectProfileApiV1ProjectsProfileImportPostResponseSuccess = (importProjectProfileApiV1ProjectsProfileImportPostResponse200) & {
+  headers: Headers;
+};
+export type importProjectProfileApiV1ProjectsProfileImportPostResponseError = (importProjectProfileApiV1ProjectsProfileImportPostResponse422) & {
+  headers: Headers;
+};
+
+export type importProjectProfileApiV1ProjectsProfileImportPostResponse = (importProjectProfileApiV1ProjectsProfileImportPostResponseSuccess | importProjectProfileApiV1ProjectsProfileImportPostResponseError)
+
+export const getImportProjectProfileApiV1ProjectsProfileImportPostUrl = () => {
+
+
+
+
+  return `/api/v1/projects/profile/import`
+}
+
+/**
+ * @summary Import Project Profile
+ */
+export const importProjectProfileApiV1ProjectsProfileImportPost = async (projectProfileImportRequest: ProjectProfileImportRequest, options?: Parameters<typeof orvalFetch>[1]): Promise<importProjectProfileApiV1ProjectsProfileImportPostResponse> => {
+
+  return orvalFetch<importProjectProfileApiV1ProjectsProfileImportPostResponse>(getImportProjectProfileApiV1ProjectsProfileImportPostUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(projectProfileImportRequest)
+  }
+);}
+
+
+
+
+
+export const getImportProjectProfileApiV1ProjectsProfileImportPostMutationKey = () => ['importProjectProfileApiV1ProjectsProfileImportPost'] as const;
+
+export const getImportProjectProfileApiV1ProjectsProfileImportPostMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof importProjectProfileApiV1ProjectsProfileImportPost>>, TError,ImportProjectProfileApiV1ProjectsProfileImportPostMutationVariables, TContext>, request?: SecondParameter<typeof orvalFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof importProjectProfileApiV1ProjectsProfileImportPost>>, TError,ImportProjectProfileApiV1ProjectsProfileImportPostMutationVariables, TContext> => {
+
+const mutationKey = getImportProjectProfileApiV1ProjectsProfileImportPostMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof importProjectProfileApiV1ProjectsProfileImportPost>>, ImportProjectProfileApiV1ProjectsProfileImportPostMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  importProjectProfileApiV1ProjectsProfileImportPost(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ImportProjectProfileApiV1ProjectsProfileImportPostMutationResult = NonNullable<Awaited<ReturnType<typeof importProjectProfileApiV1ProjectsProfileImportPost>>>
+    export type ImportProjectProfileApiV1ProjectsProfileImportPostMutationBody = ProjectProfileImportRequest
+    export type ImportProjectProfileApiV1ProjectsProfileImportPostMutationError = HTTPValidationError
+    export type ImportProjectProfileApiV1ProjectsProfileImportPostMutationVariables = {data: ProjectProfileImportRequest}
+
+    /** @summary Import Project Profile */
+export const useImportProjectProfileApiV1ProjectsProfileImportPost = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof importProjectProfileApiV1ProjectsProfileImportPost>>, TError,ImportProjectProfileApiV1ProjectsProfileImportPostMutationVariables, TContext>, request?: SecondParameter<typeof orvalFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof importProjectProfileApiV1ProjectsProfileImportPost>>,
+        TError,
+        ImportProjectProfileApiV1ProjectsProfileImportPostMutationVariables,
+        TContext
+      > => {
+      return useMutation(getImportProjectProfileApiV1ProjectsProfileImportPostMutationOptions(options), queryClient);
+    }
 
 export type listProjectDatasetsApiV1ProjectsDatasetsGetResponse200 = {
   data: BenchmarkDatasetInfo[]
